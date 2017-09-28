@@ -1,3 +1,3 @@
-### 1.0.0 - September 28, 2017 (Spring 5 release date)
+### 1.0.0 - September 28, 2017
   * Initial release
 
