@@ -1,0 +1,1 @@
+![wamp2spring pubsub architecture](https://raw.githubusercontent.com/wiki/ralscha/wamp2spring/images/wamp2spring_pubsub.png)

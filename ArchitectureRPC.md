@@ -1,0 +1,1 @@
+![wampspring rpc architecture](https://raw.githubusercontent.com/wiki/ralscha/wamp2spring/images/wamp2spring_rpc.png)
