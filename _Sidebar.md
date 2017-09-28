@@ -10,10 +10,10 @@
 - [[RPC]]
 - [[Publish/Subscribe|PubSub]]
 - [[Architecture]]
+     - [[Auxiliary|ArchitectureAuxiliary]]
      - [[RPC|ArchitectureRPC]]
      - [[Publish/Subscribe|ArchitecturePubSub]] 
      
 ### Miscellaneous
 - [[Support|Support]]
 - [[Links]]
-- [[Donation|Donation]]
