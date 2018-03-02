@@ -6,24 +6,24 @@ Choose WebSocket as dependency.
 Add the *wamp2spring* dependency to the project. 
 
 ```
-      <dependency>
-        <groupId>ch.rasc</groupId>
-        <artifactId>wamp2spring</artifactId>
-        <version>1.0.0</version>
-      </dependency>
+  <dependency>
+    <groupId>ch.rasc</groupId>
+    <artifactId>wamp2spring-servlet</artifactId>
+    <version>2.0.0</version>
+  </dependency>
 ```
 
-Open the main application class and add the annotation ```@EnableWamp```.
+Open the main application class and add the annotation ```@EnableServletWamp```.
 The annotation configures all the necessary parts and creates a WAMP WebSocket endpoint listening on the url ```/wamp```.
 
 ```
-	@SpringBootApplication
-	@EnableWamp
-	public class Application {
-		public static void main(String[] args) {
-			SpringApplication.run(Application.class, args);
-		}
-	}  
+  @SpringBootApplication
+  @EnableServletWamp
+  public class Application {
+    public static void main(String[] args) {
+      SpringApplication.run(Application.class, args);
+    }
+  }  
 ```
 
 This setup is already sufficient to send and consume WAMP messages from a client.
@@ -58,10 +58,10 @@ You can annotate methods in a Spring managed bean with @WampProcedure and any WA
 ```
 @Service
 public class MyService {
-    @WampProcedure("add")
-    public int add(int a, int b) {
-        return a + b;
-    }
+  @WampProcedure("add")
+  public int add(int a, int b) {
+    return a + b;
+  }
 ```
 
 
