@@ -1,3 +1,8 @@
+### 2.0.2 - September 3, 2018
+  * Previous versions always wrap any value, returned by a wamp procedure, into a list. Now based on the returned value type, 
+  it either returns a list as is (when method returns a List) or use argumentsKw if procedure returns a Map or use previous logic, and 
+  wrap all other types into the list with one element.
+
 ### 2.0.1 - August 27, 2018
   * [Add possibility to return error with user data from a procedure](https://github.com/ralscha/wamp2spring/pull/3)
 
