@@ -6,9 +6,6 @@
 - [[Quickstart]]
 
 ### Detail
-- [[Configuration|Config]]
-- [[RPC]]
-- [[Publish/Subscribe|PubSub]]
 - [[Architecture]]
      - [[Auxiliary|ArchitectureAuxiliary]]
      - [[RPC|ArchitectureRPC]]
