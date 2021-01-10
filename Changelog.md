@@ -1,3 +1,6 @@
+### 2.0.3 - January 10, 2021
+  * Pass options map from the SUBSCRIBE message to the SubscriptionDetail. See [Issue #9](https://github.com/ralscha/wamp2spring/issues/9)
+
 ### 2.0.2 - September 3, 2018
   * Previous versions always wrap any value, returned by a wamp procedure, into a list. Now based on the returned value type, 
   it either returns a list as is (when method returns a List) or use argumentsKw if procedure returns a Map or use previous logic, and 
