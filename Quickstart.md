@@ -9,7 +9,7 @@ Add the *wamp2spring* dependency to the project.
   <dependency>
     <groupId>ch.rasc</groupId>
     <artifactId>wamp2spring-servlet</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.4</version>
   </dependency>
 ```
 
