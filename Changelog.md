@@ -1,3 +1,6 @@
+### 2.0.4 - June 13, 2021
+  * Adds fallback handling for binary message when payload byte buffer does not have an array. See [Pull Request 10](https://github.com/ralscha/wamp2spring/pull/10)
+
 ### 2.0.3 - January 10, 2021
   * Pass options map from the SUBSCRIBE message to the SubscriptionDetail. See [Issue #9](https://github.com/ralscha/wamp2spring/issues/9)
 
