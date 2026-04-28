@@ -1,99 +1,196 @@
-Here is a quick setup guide to start a *wamp2spring* application with [Spring Boot](http://projects.spring.io/spring-boot/).
+# Quickstart
 
-Create a Spring Boot application either manually or with the [Spring Intializr](http://start.spring.io/). 
-Choose WebSocket as dependency.
+This page shows the smallest useful setup for the current `4.0.0-SNAPSHOT` code line.
 
-Add the *wamp2spring* dependency to the project. 
+## Requirements
 
+- Java 17
+- Spring Framework 7 / Spring Boot 4
+- A WebSocket-capable Spring application
+
+## Choose a stack
+
+Use one of these artifacts:
+
+- `wamp2spring-servlet` for Spring MVC / servlet applications
+- `wamp2spring-reactive` for Spring WebFlux / reactive applications
+
+Example Maven dependency for the servlet stack:
+
+```xml
+<dependency>
+  <groupId>ch.rasc</groupId>
+  <artifactId>wamp2spring-servlet</artifactId>
+  <version>4.0.0-SNAPSHOT</version>
+</dependency>
 ```
-  <dependency>
-    <groupId>ch.rasc</groupId>
-    <artifactId>wamp2spring-servlet</artifactId>
-    <version>2.0.4</version>
-  </dependency>
+
+Reactive applications use `wamp2spring-reactive` instead.
+
+## Enable WAMP
+
+Servlet stack:
+
+```java
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import ch.rasc.wamp2spring.servlet.EnableServletWamp;
+
+@SpringBootApplication
+@EnableServletWamp
+public class Application {
+
+  public static void main(String[] args) {
+    SpringApplication.run(Application.class, args);
+  }
+
+}
 ```
 
-Open the main application class and add the annotation ```@EnableServletWamp```.
-The annotation configures all the necessary parts and creates a WAMP WebSocket endpoint listening on the url ```/wamp```.
+Reactive stack:
 
-```
-  @SpringBootApplication
-  @EnableServletWamp
-  public class Application {
-    public static void main(String[] args) {
-      SpringApplication.run(Application.class, args);
-    }
-  }  
+```java
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import ch.rasc.wamp2spring.reactive.EnableReactiveWamp;
+
+@SpringBootApplication
+@EnableReactiveWamp
+public class Application {
+
+  public static void main(String[] args) {
+    SpringApplication.run(Application.class, args);
+  }
+
+}
 ```
 
-This setup is already sufficient to send and consume WAMP messages from a client.
-For this example I use the JavaScript library [AutobahnJS](https://github.com/crossbario/autobahn-js-built)
-but you can use any [available WAMP library](http://wamp-proto.org/implementations/).
+Both annotations register a default WAMP endpoint at `/wamp`.
 
+## Add RPC procedures
+
+Methods annotated with `@WampProcedure` are exposed through the dealer.
+
+```java
+import org.springframework.stereotype.Service;
+
+import ch.rasc.wamp2spring.annotation.WampProcedure;
+
+@Service
+public class CalculatorService {
+
+  @WampProcedure("calc.add")
+  public int add(int left, int right) {
+    return left + right;
+  }
+
+}
 ```
+
+Client call example with AutobahnJS:
+
+```javascript
+const result = await session.call("calc.add", [3, 10]);
+// result === 13
+```
+
+If you omit the annotation value, the default procedure name is `beanName.methodName`.
+
+## Add Pub/Sub listeners
+
+Methods annotated with `@WampListener` receive events through the broker.
+
+```java
+import org.springframework.stereotype.Service;
+
+import ch.rasc.wamp2spring.WampPublisher;
+import ch.rasc.wamp2spring.annotation.WampListener;
+
+@Service
+public class TopicService {
+
+  private final WampPublisher wampPublisher;
+
+  public TopicService(WampPublisher wampPublisher) {
+    this.wampPublisher = wampPublisher;
+  }
+
+  @WampListener("app.topic")
+  public void onMessage(String payload) {
+    this.wampPublisher.publishToAll("app.server.topic", "echo: " + payload);
+  }
+
+}
+```
+
+Client example:
+
+```javascript
+session.subscribe("app.server.topic", args => {
+  console.log(args[0]);
+});
+
+session.publish("app.topic", ["hello"]);
+```
+
+## Basic client connection
+
+```html
 <script src="autobahn.min.js"></script>
 <script>
-const connection = new autobahn.Connection({url: 'ws://127.0.0.1:8080/wamp'});
+const connection = new autobahn.Connection({
+  url: "ws://127.0.0.1:8080/wamp",
+  realm: "default"
+});
 
 connection.onopen = session => {
-   session.subscribe('myapp.topic', args => {
-     //handle event
-   });
-
-   //in another part of the application, publish an event
-   session.publish('myapp.topic', ['Hello, world!']);
-
+  session.subscribe("app.server.topic", args => console.log(args));
+  session.publish("app.topic", ["hello"]);
 };
 
 connection.open();
 </script>
 ```
 
+The server validates the realm in the initial `HELLO` message and establishes a WAMP session scoped to that realm.
 
+## Customize the configuration
 
-#### RPC: Calling methods in the application
+For most applications, `@EnableServletWamp` or `@EnableReactiveWamp` is enough.
 
-You can annotate methods in a Spring managed bean with @WampProcedure and any WAMP client can call these methods.
+For additional control, implement one of these configurer interfaces:
 
-```
-@Service
-public class MyService {
-  @WampProcedure("add")
-  public int add(int a, int b) {
-    return a + b;
+- `WampConfigurer` for shared feature toggles and argument resolvers
+- `WampServletConfigurer` for servlet-specific handler registration and decoration
+- `WampReactiveConfigurer` for reactive handler mapping and decoration
+
+Example:
+
+```java
+import org.springframework.context.annotation.Configuration;
+
+import ch.rasc.wamp2spring.config.Feature;
+import ch.rasc.wamp2spring.config.Features;
+import ch.rasc.wamp2spring.servlet.WampServletConfigurer;
+
+@Configuration
+public class WampConfiguration implements WampServletConfigurer {
+
+  @Override
+  public void configureFeatures(Features features) {
+    features.disable(Feature.DEALER);
   }
+
+}
 ```
 
+If you need full control over endpoint paths, subclass the relevant configuration class instead of using the enable annotation.
 
-```
-const result = await session.call('add', [3,10]); // 13
-```
+## Next steps
 
-#### Pub/Sub: Listening and publishing events from the application
-
-Annotate methods with @WampListener to listen for events and inject the WampPublisher bean 
-to publish messages to clients.
-
-```
-@Service
-public class MyService {
-
-	private final WampPublisher wampEventPublisher;
-
-	public TestService(WampPublisher wampEventPublisher) {
-		this.wampEventPublisher = wampEventPublisher;
-	}
-
-    @WampListener("myapp.topic")
-    public void eventListener(String arg) {
-        this.wampEventPublisher.publishToAll("myapp.servertopic", "payload");
-    }
-```
-
-```
-   session.subscribe('myapp.servertopic', args => {
-     // "payload"
-   });
-   
-   session.publish('myapp.topic', ['Hello, world!']);
-```
+- [[Maven]] for artifact selection
+- [[Modules]] for the full module map
+- [[Features]] for supported WAMP capabilities
+- [[Security]] and [[Authentication]] for securing sessions and message flows

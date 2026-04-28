@@ -1,16 +1,23 @@
 ## Table of Contents
 
 - [[Introduction|Home]]
-- [[Changelog]]
-- [[Maven]]
 - [[Quickstart]]
+- [[Maven]]
+- [[Modules]]
+- [[Features]]
+- [[Security]]
+- [[Authentication]]
+- [[Transports]]
 
 ### Detail
+
 - [[Architecture]]
-     - [[Auxiliary|ArchitectureAuxiliary]]
-     - [[RPC|ArchitectureRPC]]
-     - [[Publish/Subscribe|ArchitecturePubSub]] 
-     
+- [[Auxiliary|ArchitectureAuxiliary]]
+- [[RPC|ArchitectureRPC]]
+- [[Publish/Subscribe|ArchitecturePubSub]]
+- [[Changelog]]
+
 ### Miscellaneous
+
 - [[Support|Support]]
 - [[Links]]
