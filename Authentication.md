@@ -13,7 +13,7 @@ When no WAMP auth method is negotiated, the session can still be established usi
 During session establishment:
 
 1. The client sends `HELLO` with a realm and optional requested auth methods.
-2. The server validates the realm URI.
+2. The server accepts the client-supplied realm value but does not partition routing by realm.
 3. If a matching `WampAuthenticationProvider` is available, the server issues `CHALLENGE`.
 4. The client responds with `AUTHENTICATE`.
 5. On success, the server establishes the session and returns `WELCOME` with auth metadata.
@@ -45,7 +45,7 @@ Each provider:
 After successful authentication, the WAMP session stores metadata such as:
 
 - WAMP session id
-- negotiated realm
+- client-supplied realm from `HELLO`
 - peer roles
 - auth method
 - auth provider

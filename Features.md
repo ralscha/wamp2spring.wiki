@@ -12,7 +12,7 @@ Core routing roles:
 Core protocol support:
 
 - session establishment through `HELLO` and `WELCOME`
-- realm validation and realm-aware routing
+- a single shared routing scope without realm-based partitioning
 - registration, invocation, subscription, publication, and disconnect handling
 
 ## Advanced dealer features

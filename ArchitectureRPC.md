@@ -6,7 +6,7 @@ In the current codebase this includes:
 
 - procedure registration from WAMP clients
 - server-side procedures through `@WampProcedure`
-- dealer-managed routing by realm
+- dealer-managed routing in a single shared scope
 - progressive call results
 - cancellation handling
 - timeout enforcement

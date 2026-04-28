@@ -11,7 +11,7 @@ Notable capabilities present in the current source tree include:
 - dedicated servlet and reactive modules
 - Spring Security integration modules for both stacks
 - Spring Session integration for servlet deployments
-- realm-aware routing and realm validation during session establishment
+- a single shared routing scope without realm-based partitioning
 - WAMP authentication negotiation with built-in provider implementations
 - support for JSON, MessagePack, CBOR, and Smile serializers
 - servlet long-poll transport alongside WebSocket transport

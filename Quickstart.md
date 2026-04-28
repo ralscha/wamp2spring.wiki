@@ -154,7 +154,7 @@ connection.open();
 </script>
 ```
 
-The server validates the realm in the initial `HELLO` message and establishes a WAMP session scoped to that realm.
+Clients still send a realm in the initial `HELLO` message because the WAMP protocol requires it. `wamp2spring` accepts that value and establishes a WAMP session, but routing is not scoped or partitioned by realm.
 
 ## Customize the configuration
 

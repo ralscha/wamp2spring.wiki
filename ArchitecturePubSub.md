@@ -4,7 +4,7 @@ The broker side handles topic subscriptions, publications, and event delivery.
 
 Current broker functionality includes:
 
-- realm-aware subscription routing
+- subscription routing in a single shared scope
 - server-side topic listeners through `@WampListener`
 - server-side publication through `WampPublisher`
 - publisher identification and publisher exclusion

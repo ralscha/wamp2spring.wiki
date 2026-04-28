@@ -7,7 +7,7 @@ WAMP is a WebSocket subprotocol that combines two messaging styles in one protoc
 - Remote Procedure Calls through the dealer role
 - Publish/Subscribe messaging through the broker role
 
-The current codebase is substantially more capable than the original wiki. In addition to the basic RPC and Pub/Sub workflow, it now includes separate servlet and reactive integrations, Spring Security integration, Spring Session integration for the servlet stack, realm-aware routing, multiple serializers, servlet long-poll transport, and a broader set of advanced WAMP profile features.
+The current codebase is substantially more capable than the original wiki. In addition to the basic RPC and Pub/Sub workflow, it now includes separate servlet and reactive integrations, Spring Security integration, Spring Session integration for the servlet stack, a single shared routing scope instead of realm-based partitioning, multiple serializers, servlet long-poll transport, and a broader set of advanced WAMP profile features.
 
 ## What the current project contains
 
@@ -25,7 +25,7 @@ The repository is split into focused modules:
 
 - Spring Framework 7 and Spring Boot 4 support
 - Java 17 baseline
-- Realm-aware routing for connections, subscriptions, registrations, and meta APIs
+- A single shared routing scope for connections, subscriptions, registrations, and meta APIs
 - WAMP authentication hooks with built-in providers for Ticket, WAMP-CRA, SCRAM, and dynamic authentication
 - Spring Security authorization support for WAMP message flows
 - Spring bean annotations for procedures and listeners: `@WampProcedure` and `@WampListener`
