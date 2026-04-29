@@ -1,6 +1,6 @@
 # Quickstart
 
-This page shows the smallest useful setup for the current `4.0.0-SNAPSHOT` code line.
+This page shows the smallest useful setup for `4.0.0`.
 
 ## Requirements
 
@@ -21,7 +21,7 @@ Example Maven dependency for the servlet stack:
 <dependency>
   <groupId>ch.rasc</groupId>
   <artifactId>wamp2spring-servlet</artifactId>
-  <version>4.0.0-SNAPSHOT</version>
+  <version>4.0.0</version>
 </dependency>
 ```
 

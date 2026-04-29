@@ -1,25 +1,12 @@
 # Changelog
 
-## Current development line
 
-The repository currently builds as `4.0.0-SNAPSHOT` and has grown well beyond the original `2.x` wiki documentation.
-
-Notable capabilities present in the current source tree include:
-
-- Spring Framework 7 and Spring Boot 4 alignment
-- Java 17 baseline
-- dedicated servlet and reactive modules
-- Spring Security integration modules for both stacks
-- Spring Session integration for servlet deployments
-- a single shared routing scope without realm-based partitioning
+### 4.0.0 - April 29, 2026
+- Spring Framework 7 and Spring Boot 4 alignment, Java 17 baseline
 - WAMP authentication negotiation with built-in provider implementations
-- support for JSON, MessagePack, CBOR, and Smile serializers
 - servlet long-poll transport alongside WebSocket transport
 - broader advanced-profile coverage for dealer and broker features
 
-For the most accurate picture of the current line, use the [[Modules]], [[Features]], [[Security]], [[Authentication]], and [[Transports]] pages together with the source tree.
-
-## Historical releases
 
 ### 2.0.4 - June 13, 2021
 

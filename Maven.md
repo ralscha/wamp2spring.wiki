@@ -1,6 +1,6 @@
 # Maven
 
-All modules use the same version. The current source tree is `4.0.0-SNAPSHOT`.
+All modules use the same version. The current release is `4.0.0`.
 
 ## Baseline
 
@@ -16,7 +16,7 @@ All modules use the same version. The current source tree is `4.0.0-SNAPSHOT`.
 <dependency>
   <groupId>ch.rasc</groupId>
   <artifactId>wamp2spring-servlet</artifactId>
-  <version>4.0.0-SNAPSHOT</version>
+  <version>4.0.0</version>
 </dependency>
 ```
 
@@ -26,7 +26,7 @@ All modules use the same version. The current source tree is `4.0.0-SNAPSHOT`.
 <dependency>
   <groupId>ch.rasc</groupId>
   <artifactId>wamp2spring-reactive</artifactId>
-  <version>4.0.0-SNAPSHOT</version>
+  <version>4.0.0</version>
 </dependency>
 ```
 
@@ -38,7 +38,7 @@ All modules use the same version. The current source tree is `4.0.0-SNAPSHOT`.
 <dependency>
   <groupId>ch.rasc</groupId>
   <artifactId>wamp2spring-security-servlet</artifactId>
-  <version>4.0.0-SNAPSHOT</version>
+  <version>4.0.0</version>
 </dependency>
 ```
 
@@ -48,7 +48,7 @@ All modules use the same version. The current source tree is `4.0.0-SNAPSHOT`.
 <dependency>
   <groupId>ch.rasc</groupId>
   <artifactId>wamp2spring-security-reactive</artifactId>
-  <version>4.0.0-SNAPSHOT</version>
+  <version>4.0.0</version>
 </dependency>
 ```
 
@@ -58,7 +58,7 @@ All modules use the same version. The current source tree is `4.0.0-SNAPSHOT`.
 <dependency>
   <groupId>ch.rasc</groupId>
   <artifactId>wamp2spring-session-servlet</artifactId>
-  <version>4.0.0-SNAPSHOT</version>
+  <version>4.0.0</version>
 </dependency>
 ```
 
@@ -72,5 +72,5 @@ All modules use the same version. The current source tree is `4.0.0-SNAPSHOT`.
 ## Notes
 
 - The core library module is normally pulled in transitively and does not need to be added manually.
-- Released versions are available from Maven Central. Snapshot coordinates reflect the current repository state and require a snapshot repository if you build against unpublished code.
+- Released versions are available from Maven Central.
 - Keep all `wamp2spring` modules on the same version.

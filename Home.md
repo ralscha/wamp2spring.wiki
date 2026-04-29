@@ -50,4 +50,4 @@ Example applications live in the separate [wamp2spring-demo](https://github.com/
 
 ## Version note
 
-The source tree in this repository is currently `4.0.0-SNAPSHOT`. If you consume released artifacts from Maven Central, the latest published version may lag behind the current wiki text.
+The latest release is `4.0.0`. The dependency examples in this wiki use the released artifacts published to Maven Central.
