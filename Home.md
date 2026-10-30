@@ -7,7 +7,9 @@ WAMP is a WebSocket subprotocol that combines two messaging styles in one protoc
 - Remote Procedure Calls through the dealer role
 - Publish/Subscribe messaging through the broker role
 
-The current codebase is substantially more capable than the original wiki. In addition to the basic RPC and Pub/Sub workflow, it now includes separate servlet and reactive integrations, Spring Security integration, Spring Session integration for the servlet stack, a single shared routing scope instead of realm-based partitioning, multiple serializers, servlet long-poll transport, and a broader set of advanced WAMP profile features.
+This wiki documents source revision [`58fe0dd`](https://github.com/ralscha/wamp2spring/tree/58fe0dd8046457f6f2efeba402d56f5686810d0e), version `4.0.2-SNAPSHOT`, reviewed on October 30, 2026. Dependency examples use the `4.0.1` release tag; see [[Maven]] for building the current snapshot locally.
+
+Connections, registrations, subscriptions, and meta APIs share one routing scope. The realm sent in `HELLO` does not provide tenant isolation.
 
 ## What the current project contains
 
@@ -40,14 +42,21 @@ The repository is split into focused modules:
 - [[Maven]] for dependency coordinates and module selection
 - [[Modules]] for a module-by-module overview
 - [[Features]] for protocol capabilities and toggles
+- [[Configuration]] for endpoint paths, channels, and extension points
+- [[RPC]] for procedure arguments, results, errors, and advanced routing
+- [[PubSub]] for listeners, publisher options, retention, and history
+- [[MetaAPIs]] for session, registration, subscription, testament, and reflection procedures
 - [[Security]] for Spring Security integration
 - [[Authentication]] for WAMP authentication and transport principals
 - [[Transports]] for WebSocket, long-poll, and serializer support
+- [[Sessions]] for Spring Session integration
+- [[Events]] for Spring application lifecycle events
+- [[Development]] for building and testing the source
 
 ## Example applications
 
 Example applications live in the separate [wamp2spring-demo](https://github.com/ralscha/wamp2spring-demo) repository.
 
-## Version note
+## Implementation boundaries
 
-The latest release is `4.0.0`. The dependency examples in this wiki use the released artifacts published to Maven Central.
+Routing and the default event store live in the application process. Spring Session integration does not distribute WAMP subscriptions or registrations. Annotated Java procedures execute synchronously; the reactive module supplies a WebFlux transport, not automatic `Mono`/`Flux` return-value adaptation. See [[RPC]] and [[PubSub]] for the precise behavior of each application API.

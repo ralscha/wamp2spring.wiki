@@ -48,12 +48,16 @@ Reactive-side integration for applying the same style of message authorization r
 
 Servlet-only integration with Spring Session.
 
-This module decorates the WebSocket flow and updates the backing `SessionRepository` when applicable WAMP traffic is processed.
+Enable this module with `@EnableWampServletSession` alongside `@EnableServletWamp` and a configured Spring Session `SessionRepository`. It installs WebSocket lifecycle and session-activity hooks. See [[Sessions]] for the current header-propagation limitation affecting activity refresh.
 
 ## Typical combinations
 
 - MVC app with plain WAMP support: `wamp2spring-servlet`
 - MVC app with Spring Security: `wamp2spring-servlet` + `wamp2spring-security-servlet`
-- MVC app with clustered HTTP session handling: add `wamp2spring-session-servlet`
+- MVC app using Spring Session: add `wamp2spring-session-servlet`; WAMP routing state remains local to the process
 - WebFlux app with plain WAMP support: `wamp2spring-reactive`
 - WebFlux app with Spring Security: `wamp2spring-reactive` + `wamp2spring-security-reactive`
+
+The security transport modules depend transitively on their matching WAMP transport module and `wamp2spring-security-core`. The session module depends on `wamp2spring-servlet`. Authentication providers and `WampAuthorizer` are in core and do not require Spring Security.
+
+HTTP long polling is included in `wamp2spring-servlet` and has its own `@EnableServletWampLongpoll` configuration. There is no reactive long-poll or reactive Spring Session integration module here. See [[Transports]].

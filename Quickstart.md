@@ -1,6 +1,6 @@
 # Quickstart
 
-This page shows the smallest useful setup for `4.0.0`.
+This page shows the basic application API using `4.0.1` dependencies. It also applies to the current `4.0.2-SNAPSHOT` source; see [[Maven]] for local installation.
 
 ## Requirements
 
@@ -21,11 +21,11 @@ Example Maven dependency for the servlet stack:
 <dependency>
   <groupId>ch.rasc</groupId>
   <artifactId>wamp2spring-servlet</artifactId>
-  <version>4.0.0</version>
+  <version>4.0.1</version>
 </dependency>
 ```
 
-Reactive applications use `wamp2spring-reactive` instead.
+Reactive applications use `wamp2spring-reactive` instead. In a Boot application, also include `spring-boot-starter-websocket` for servlet WebSocket support or `spring-boot-starter-webflux` for the reactive stack, with versions managed by your Boot parent/BOM. The WAMP artifacts alone do not supply an embedded web server.
 
 ## Enable WAMP
 
@@ -128,7 +128,7 @@ public class TopicService {
 Client example:
 
 ```javascript
-session.subscribe("app.server.topic", args => {
+await session.subscribe("app.server.topic", args => {
   console.log(args[0]);
 });
 
@@ -145,8 +145,8 @@ const connection = new autobahn.Connection({
   realm: "default"
 });
 
-connection.onopen = session => {
-  session.subscribe("app.server.topic", args => console.log(args));
+connection.onopen = async session => {
+  await session.subscribe("app.server.topic", args => console.log(args));
   session.publish("app.topic", ["hello"]);
 };
 
@@ -154,7 +154,7 @@ connection.open();
 </script>
 ```
 
-Clients still send a realm in the initial `HELLO` message because the WAMP protocol requires it. `wamp2spring` accepts that value and establishes a WAMP session, but routing is not scoped or partitioned by realm.
+Clients still send a realm in the initial `HELLO` message because the WAMP protocol requires it. `wamp2spring` does not use it to partition routing or expose it in session metadata. Run these examples after `connection.onopen`; the standalone examples with `await` belong inside an async function. Serve the page from the same origin as the application, or configure allowed origins as described in [[Configuration]].
 
 ## Customize the configuration
 
@@ -186,11 +186,13 @@ public class WampConfiguration implements WampServletConfigurer {
 }
 ```
 
-If you need full control over endpoint paths, subclass the relevant configuration class instead of using the enable annotation.
+If you need full control over endpoint paths, subclass the relevant configuration class instead of using the enable annotation. See [[Configuration]] for a complete example.
 
 ## Next steps
 
 - [[Maven]] for artifact selection
 - [[Modules]] for the full module map
 - [[Features]] for supported WAMP capabilities
+- [[RPC]] and [[PubSub]] for argument binding, return values, and publication options
+- [[MetaAPIs]] for router inspection and administration
 - [[Security]] and [[Authentication]] for securing sessions and message flows

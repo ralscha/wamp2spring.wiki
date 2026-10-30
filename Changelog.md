@@ -1,7 +1,23 @@
 # Changelog
 
+## 4.0.2-SNAPSHOT - current source
+
+Source revision: `58fe0dd` (October 26, 2026), reviewed for this wiki on October 30, 2026. 
+
+- Dependency upgrades; see [[Maven]] for the versions pinned in the current POM.
+- Isolate test-client state across reconnects so an old connection cannot complete a later connection's handshake or cleanup.
+
+## 4.0.1 - September 6, 2026
+
+- Fix long-poll message loss around receive timeouts and concurrent delivery.
+- Centralize transport cleanup, add scheduled idle expiry, and release routing state on close or overflow.
+- Accept a `protocols` list in the long-poll opening handshake and reject malformed payloads.
+- Recover ordered inbound session work on the calling thread when the executor rejects a task.
+- Dependency upgrades and regression coverage for transport/session lifecycle behavior.
+
 
 ### 4.0.0 - April 29, 2026
+
 - Spring Framework 7 and Spring Boot 4 alignment, Java 17 baseline
 - WAMP authentication negotiation with built-in provider implementations
 - servlet long-poll transport alongside WebSocket transport
